@@ -18,6 +18,13 @@ export function ConfiguratorPageClient() {
     { label: '렌더링 품질', value: 'HD', icon: Box },
   ]
   const heroBackground = '/3dconfigurator/interior-thumb.png'
+  const isLight = theme === 'light'
+  const heroOverlay =
+    theme === 'light'
+      ? 'linear-gradient(120deg, rgba(255,255,255,0.82), rgba(255,255,255,0.62))'
+      : theme === 'brand'
+        ? 'linear-gradient(120deg, rgba(17,30,24,0.70), rgba(17,30,24,0.52))'
+        : 'linear-gradient(120deg, rgba(0,0,0,0.72), rgba(0,0,0,0.55))'
 
   const embeds = [
     {
@@ -113,15 +120,19 @@ export function ConfiguratorPageClient() {
     }>
       {/* Hero Section */}
       <section
-        className="relative min-h-screen md:h-[90vh] lg:h-[85vh] flex items-center justify-center overflow-hidden md:pt-0 bg-slate-900"
+        className="relative min-h-screen md:h-[90vh] lg:h-[85vh] flex items-center justify-center overflow-hidden md:pt-0"
         style={{
-          backgroundImage: `linear-gradient(120deg, rgba(0,0,0,0.72), rgba(0,0,0,0.55)), url(${heroBackground})`,
+          backgroundImage: `${heroOverlay}, url(${heroBackground})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat',
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-black/20 to-black/10 pointer-events-none" />
+        <div className={`absolute inset-0 pointer-events-none bg-gradient-to-r ${
+          isLight
+            ? 'from-white/30 via-white/20 to-white/10'
+            : 'from-black/30 via-black/20 to-black/10'
+        }`} />
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 lg:px-8 xl:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
             {/* 텍스트 콘텐츠 */}
