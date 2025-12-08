@@ -336,3 +336,9 @@ interface PortfolioItem {
 - 테마 작업 시 항상 기존의 성공적인 구현을 참조하세요
 - **중요**: 컴포넌트 변경사항은 세 가지 테마 상태(light/dark/brand) 모두를 지원해야 합니다
 - **파일 위치**: 항상 `temp-project/src/`에서 작업하세요 - 이것이 활성 코드베이스입니다
+
+# important-instruction-reminders
+Do what has been asked; nothing more, nothing less.
+NEVER create files unless they're absolutely necessary for achieving your goal.
+ALWAYS prefer editing an existing file to creating a new one.
+NEVER proactively create documentation files (*.md) or README files. Only create documentation files if explicitly requested by the User.

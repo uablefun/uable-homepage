@@ -13,6 +13,7 @@ const navigation = [
   { name: 'Home', href: '/' },
   { name: 'Portfolio', href: '/portfolio' },
   { name: 'WebGL', href: '/webgl' },
+  { name: '3D Configurator', href: '/3dconfigurator' },
 ]
 
 export const Header = () => {

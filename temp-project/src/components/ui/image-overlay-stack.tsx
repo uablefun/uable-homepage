@@ -15,12 +15,16 @@ interface ImageOverlayStackProps {
   images: ImageData[]
   autoRotateInterval?: number
   className?: string
+  aspectRatioClass?: string
+  imageFit?: 'cover' | 'contain'
 }
 
 export function ImageOverlayStack({
   images,
   autoRotateInterval = 3000,
-  className = ""
+  className = "",
+  aspectRatioClass = "aspect-square",
+  imageFit = "cover",
 }: ImageOverlayStackProps) {
   const { theme } = useTheme()
   const [currentTopIndex, setCurrentTopIndex] = useState(0)
@@ -57,7 +61,7 @@ export function ImageOverlayStack({
   return (
     <div className={`relative w-full max-w-md mx-auto ${className}`}>
       <div
-        className="relative aspect-square"
+        className={`relative ${aspectRatioClass}`}
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
@@ -89,7 +93,7 @@ export function ImageOverlayStack({
                   src={image.src}
                   alt={image.alt}
                   fill
-                  className="object-cover transition-all duration-300 group-hover:scale-105"
+                  className={`${imageFit === 'contain' ? 'object-contain' : 'object-cover'} transition-all duration-300 group-hover:scale-105`}
                 />
               </div>
             </div>
